@@ -2,24 +2,612 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nick Roethlein</title>
+<meta name="description" content="Nick Roethlein, Chicago. Currently building at The Founders Club.">
+<meta property="og:title" content="Nick Roethlein">
+<meta property="og:description" content="Currently building at The Founders Club.">
+<meta name="theme-color" content="#F3EFE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2eee3'/%3E%3Crect x='3' y='14' width='18' height='11' fill='%23c62e21'/%3E%3Crect x='11' y='7' width='18' height='11' fill='%231627d0'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body { margin: 0; background: #f6f2ea; color: #2b2721; font: 18px/1.5 -apple-system, "Segoe UI", sans-serif; text-align: center; }
-main { max-width: 640px; margin: 0 auto; padding: 56px 20px; }
-h1 { margin: 0 0 8px; font-size: 32px; }
-figure { margin: 40px 0 0; }
-img { max-width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(60, 40, 20, .25)); }
-figcaption { margin-top: 12px; }
-small { display: block; color: #7a7266; }
-.older img { max-width: 55%; }
+/* The design Nick approved on 2026-12-31 (see DESIGN.md). Change it only after showing him the change. */
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+:root { --ink: #2A1D18; --grey: rgba(0, 0, 0, .45); --orange: #E8492F; --pad: 4vw; --ease: cubic-bezier(.2, .8, .2, 1);
+  --text: clamp(15px, min(1.5vw, 2.52vh), 34px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #E9E0CF; -webkit-text-size-adjust: 100%; }
+body { height: 100vh; height: 100dvh; min-height: 480px; display: grid; grid-template-rows: 36% minmax(0, 1fr) 14%; grid-template-columns: minmax(0, 1fr); overflow: hidden auto; color: var(--ink); background: radial-gradient(75% 65% at 70% 8%, #FCFAF4, rgba(252, 250, 244, 0) 75%), linear-gradient(#F3EFE4, #E9E0CF); font: 400 var(--text)/1.45 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+a { color: inherit; text-decoration: none; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+ul { list-style: none; }
+h2, h3 { font: inherit; }
+
+/* The paragraph on the left, the work list on the right. */
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; padding: 9.4vh var(--pad) 0; }
+.bio { position: relative; z-index: 30; width: 24.2em; max-width: 100%; transform-origin: 0 0; }
+.bio a { transition: color .2s; }
+.bio a:hover { color: #000; }
+.work { font-size: 1.067em; line-height: 1.38; margin-top: -.4vh; }
+.work li { white-space: nowrap; }
+.work a:hover { text-decoration: underline; }
+h2, .years { color: var(--grey); }
+
+/* The orange square: still, in line before "Nick". */
+.mark { display: inline-block; width: 1.1em; }
+.mark::before, .cursor { content: ""; display: block; width: .75em; height: .85em; background: var(--orange); }
+.mark::before { display: inline-block; vertical-align: -.1em; }
+
+/* Eleven thin lines, fading at the edges, with the project boxes on top. */
+main { position: relative; min-height: 0; }
+.rules { position: absolute; inset: 0; pointer-events: none; }
+.rules i { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(42, 29, 24, .14) 18%, rgba(42, 29, 24, .14) 82%, transparent); }
+/* The extra height leaves room for shadows, the lift and the name under a box. */
+.scroller { position: absolute; inset: -48px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.scroller::-webkit-scrollbar { display: none; }
+.track { position: relative; height: calc(100% - 96px); margin-top: 48px; }
+.track li { display: contents; }
+.box { position: absolute; display: block; }
+.face { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--colour); box-shadow: 0 1.4vw 2.6vw -1.2vw rgba(42, 29, 24, .38); transition: transform .45s var(--ease), opacity .35s; }
+.face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.name { position: absolute; left: 0; top: calc(100% + 3px); padding: .2em .55em; background: var(--ink); color: #F4F0E6; font-size: .833em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.box:active .face { scale: .985; }
+.box:focus-visible { z-index: 20 !important; }
+.box:focus-visible { outline: none; }
+.box:focus-visible .face { transform: translateY(-1vw); outline: 2px solid var(--ink); outline-offset: 3px; }
+.box:focus-visible .name { opacity: 1; }
+@media (hover: hover) {
+  .box:hover { z-index: 20 !important; }
+  .box:hover .face { transform: translateY(-1vw); }
+  .box:hover .name { opacity: 1; }
+  .track:has(.box:hover) .box:not(:hover) .face { opacity: .45; }
+}
+/* A slow drift on the home row. The timeline stays level. */
+body:not(.timeline) .face { animation: drift 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+@keyframes drift { from { translate: 0 -.35vw; } to { translate: 0 .35vw; } }
+
+/* The bottom line: plain grey words that darken on hover. */
+footer { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; gap: 12px; padding: 0 var(--pad); padding-bottom: env(safe-area-inset-bottom); font-size: .867em; color: var(--grey); white-space: nowrap; }
+footer > * { position: relative; z-index: 2; }
+footer a, #toggle { display: inline-block; padding: 10px 0; transition: color .2s; }
+footer a:hover, #toggle:hover, #toggle[aria-pressed="true"] { color: #000; }
+#toggle { justify-self: start; }
+@media (orientation: landscape) and (min-height: 481px) { footer { align-content: end; padding-bottom: max(0px, calc(3.3vh - 10px)); } }
+#toggle[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1.5px; }
+.links, .clock { display: flex; gap: 1.25em; }
+.clock { justify-self: end; font-variant-numeric: tabular-nums; }
+
+/* First visit: the square blinks, types the paragraph, then both move into place. */
+.rules, footer, .work, .scroller { transition: opacity .9s; }
+.intro .rules, .intro footer, .intro .work, .intro .scroller { opacity: 0; transition: none; }
+.intro { cursor: pointer; overflow: hidden; }
+.intro .rules, .intro footer, .intro .work, .intro .scroller, .intro .scroller * { pointer-events: none; }
+.bio.move { transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
+.bio u { text-decoration: none; }
+.intro .bio u { visibility: hidden; }
+.intro .bio u.on { visibility: visible; }
+.bio.typing .mark::before { visibility: hidden; }
+.cursor { position: absolute; left: 0; top: 0; }
+.cursor.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* An open project, from Nick's mockup: the picture on the left, the project's colour on the right.
+   The box it came from grows to fill the screen. */
+dialog { position: fixed; inset: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; overflow: hidden; background: var(--colour); color: #000; --line: rgba(0, 0, 0, .3); --arrow: rgba(0, 0, 0, .8); transition: background-color .4s var(--ease), color .4s var(--ease); }
+dialog.light { color: #F4F0E6; --line: rgba(244, 240, 230, .35); --arrow: rgba(244, 240, 230, .9); }
+dialog::backdrop { background: transparent; }
+.sheet { display: grid; grid-template-columns: minmax(0, 38.8fr) minmax(0, 61.2fr); grid-template-rows: minmax(0, 1fr); width: 100%; height: 100%; }
+.art { display: grid; place-items: center; min-height: 0; overflow: hidden; background: #d9d9d9; color: #000; text-align: center; font-size: clamp(15px, 1.5vw, 36px); }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.words { display: flex; flex-direction: column; min-height: 0; padding: max(56px, 8.2vh) 3.6vw 0 4.3vw; }
+/* The two lines stay put; the black mark on each drifts slowly along it. */
+.rule { position: relative; flex: none; height: 2px; background: var(--line); }
+.rule::after { content: ""; position: absolute; top: 50%; width: max(20px, 1.5vw); height: max(6px, .46vw); translate: 0 -50%; background: currentColor; left: calc((100% - max(20px, 1.5vw)) * var(--at)); animation: slide 24s linear infinite alternate; animation-delay: calc(var(--at) * -24s); }
+.rule.top { --at: .03; }
+.rule.bottom { --at: .88; }
+.rule.bottom::after { animation-direction: alternate-reverse; animation-delay: calc((1 - var(--at)) * -24s); }
+@keyframes slide { from { left: 0; } to { left: calc(100% - max(20px, 1.5vw)); } }
+.scroll { flex: 1; min-height: 0; overflow: auto; padding: 7vh 0 2vh; }
+.words h3 { font-size: clamp(28px, 3vw, 76px); line-height: 1.15; margin-bottom: .65em; outline: none; }
+.words p { font-size: clamp(14px, 1.09vw, 28px); line-height: 1.2; white-space: pre-line; text-wrap: pretty; }
+dl { margin-top: 1em; font-size: clamp(14px, 1.09vw, 28px); line-height: 1.45; }
+dl div { display: grid; grid-template-columns: 5em 1fr; }
+dd a { text-decoration: underline; }
+.steps { flex: none; display: flex; justify-content: flex-end; align-items: flex-end; gap: max(10px, .92vw); height: max(72px, 17.3vh); padding-bottom: max(14px, 4.8vh); }
+.steps button { display: grid; place-items: center; width: max(44px, 2.6vw); height: max(44px, 2.6vw); background: var(--arrow); color: var(--colour); }
+.steps button:hover:not(:disabled) { opacity: .85; }
+.steps button:disabled { opacity: .3; cursor: default; }
+.steps svg { width: 42%; height: 42%; stroke: currentColor; stroke-width: 1.5; fill: none; }
+.close { position: absolute; top: max(6px, calc(4.1vh - 22px)); right: max(8px, calc(3.6vw - 15px)); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .45); }
+.close:hover { background: rgba(255, 255, 255, .7); }
+dialog.light .close { background: rgba(255, 255, 255, .22); }
+dialog.light .close:hover { background: rgba(255, 255, 255, .36); }
+dialog :focus-visible { outline-color: currentColor; }
+.close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+
+/* Upright screens: the two text blocks stack and the boxes swipe. */
+@media (orientation: portrait) {
+  :root { --text: clamp(16px, 2.3vw, 24px); --pad: clamp(18px, 6vw, 56px); }
+  body { grid-template-rows: auto minmax(0, 1fr) auto; }
+  header { flex-direction: column; gap: clamp(14px, 3vh, 32px); padding-top: clamp(20px, 6vh, 80px); }
+  main { margin: clamp(16px, 3.5vh, 48px) 0; }
+  footer { padding-bottom: max(clamp(16px, 3vh, 40px), env(safe-area-inset-bottom)); }
+  .face { box-shadow: 0 14px 24px -12px rgba(42, 29, 24, .38); }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  footer { grid-template-columns: 1fr auto; font-size: 15px; row-gap: 0; }
+  .links { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .sheet { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38% minmax(0, 1fr); }
+  .art { font-size: 17px; }
+  .words { padding: 24px 20px 0; }
+  .scroll { padding: 22px 0 12px; }
+  .words h3 { font-size: 30px; }
+  .words p, dl { font-size: 15px; line-height: 1.35; }
+  .steps { height: 76px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  /* The X sits on the grey picture here, so it is dark whatever the project's colour. */
+  .close, dialog.light .close { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); color: #000; background: rgba(255, 255, 255, .6); }
+}
+@media (max-width: 359px) and (orientation: portrait) { :root { --text: 14px; --pad: 14px; } footer { font-size: 13px; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  :root { --text: 13px; }
+  body { min-height: 320px; grid-template-rows: auto minmax(0, 1fr) auto; }
+  header { padding-top: 14px; }
+  main { margin: 14px 0 6px; }
+  footer { font-size: 12px; padding-bottom: 4px; }
+  .scroll { padding-top: 14px; }
+  .words h3 { font-size: 24px; }
+  /* Keep clear of a notch on the right. */
+  .words { padding-right: max(3.6vw, env(safe-area-inset-right)); }
+  .close { right: max(8px, calc(3.6vw - 15px), env(safe-area-inset-right)); }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  #toggle, footer a { position: relative; }
+  #toggle::after, footer a::after { content: ""; position: absolute; inset: -4px -8px; }
+}
+/* Phones, upright or sideways: no city or time. Hidden in place, so nothing else moves. */
+@media (max-width: 700px) and (orientation: portrait), (pointer: coarse) and (max-height: 480px) { .clock { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<main>
-<h1>Nick Roethlein</h1>
-<p>I&#x27;m Nick. I live in Chicago and like being around people who are building things.</p>
-<figure><img src="img/2026-12-29-1.png" alt="Clay miniature of the United Center"><figcaption>Last seen at the United Center<small>December 29, 2026</small></figcaption></figure>
+<header>
+<p class="bio"><span class="mark" aria-hidden="true"></span>Nick is currently building at <a href="https://foundersclubofficial.com/">The Founders Club</a>. He previously supported GTM work across a few dozen startups. Lives in Chicago and last seen at The United Center with Brandon.</p>
+<div class="work">
+<h2 id="work">Work</h2>
+<ul aria-labelledby="work">
+<li><a href="https://www.foundersclubofficial.com/">The Founders Club</a> <span class="years">2025–Present</span></li>
+<li><a href="https://innovatemap.com/">Innovatemap</a> <span class="years">2022–2026</span></li>
+<li><a href="https://www.tuscanagency.com/">Tuscan</a> <span class="years">2023–2026</span></li>
+<li><a href="https://orrfellowship.org/">Orr Fellowship</a> <span class="years">2022–2024</span></li>
+</ul>
+</div>
+</header>
+<main aria-label="Project timeline, oldest to newest">
+<div class="rules" aria-hidden="true"><i style="top:0"></i><i style="top:10%"></i><i style="top:20%"></i><i style="top:30%"></i><i style="top:40%"></i><i style="top:50%"></i><i style="top:60%"></i><i style="top:70%"></i><i style="top:80%"></i><i style="top:90%"></i><i style="top:100%"></i></div>
+<div class="scroller">
+<ul class="track">
+<li><button class="box" type="button" style="--colour:#0f4f63" aria-label="Open Project one" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#ff5a1f 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#1f8a4c 0 15%,transparent 70%),linear-gradient(30deg,transparent 35%,#123f8a 55%,transparent 78%),#0f4f63"></span><span class="name" aria-hidden="true">Project one</span></button></li>
+<li><button class="box" type="button" style="--colour:#0a8fd0" aria-label="Open Project two" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#066aa8 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#5fc4ee 0 15%,transparent 70%),linear-gradient(60deg,transparent 35%,#1aa0dc 55%,transparent 78%),#0a8fd0"></span><span class="name" aria-hidden="true">Project two</span></button></li>
+<li><button class="box" type="button" style="--colour:#8fa9ad" aria-label="Open Project three" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#6b4a3a 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#3d93a8 0 15%,transparent 70%),linear-gradient(160deg,transparent 35%,#d9a981 55%,transparent 78%),#8fa9ad"></span><span class="name" aria-hidden="true">Project three</span></button></li>
+<li><button class="box" type="button" style="--colour:#8fbc12" aria-label="Open Project four" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#0a8a44 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ff8a00 0 15%,transparent 70%),linear-gradient(175deg,transparent 35%,#ffa600 55%,transparent 78%),#8fbc12"></span><span class="name" aria-hidden="true">Project four</span></button></li>
+<li><button class="box" type="button" style="--colour:#0aa3bd" aria-label="Open Project five" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#067a9e 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ff9fae 0 15%,transparent 70%),linear-gradient(165deg,transparent 35%,#8fc9c4 55%,transparent 78%),#0aa3bd"></span><span class="name" aria-hidden="true">Project five</span></button></li>
+<li><button class="box" type="button" style="--colour:#c5e6f1" aria-label="Open Project six" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#eef0ea 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#00b4e4 0 15%,transparent 70%),linear-gradient(40deg,transparent 35%,#c5e6f1 55%,transparent 78%),#8fd6ec"></span><span class="name" aria-hidden="true">Project six</span></button></li>
+<li><button class="box" type="button" style="--colour:#ffc0e2" aria-label="Open Project seven" aria-haspopup="dialog"><span class="face" style="background:radial-gradient(90% 70% at 15% 105%,#ffb4cc 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ffd0ea 0 15%,transparent 70%),linear-gradient(35deg,transparent 35%,#ff9fc4 55%,transparent 78%),#ffc0e2"></span><span class="name" aria-hidden="true">Project seven</span></button></li>
+</ul>
+</div>
 </main>
+<footer>
+<button id="toggle" type="button" aria-pressed="false">Timeline</button>
+<span class="links"><a href="https://www.linkedin.com/in/nicholas-roethlein/">LinkedIn</a><a href="mailto:nickroe12@gmail.com">Email</a></span>
+<span class="clock"><span>Chicago</span><time id="now"></time></span>
+</footer>
+<dialog id="project" aria-labelledby="title">
+<div class="sheet">
+<div class="art" id="art"></div>
+<div class="words">
+<div class="rule top" aria-hidden="true"></div>
+<div class="scroll">
+<h3 id="title" tabindex="-1" autofocus></h3>
+<p id="text"></p>
+<dl id="facts"></dl>
+</div>
+<div class="rule bottom" aria-hidden="true"></div>
+<nav class="steps" aria-label="Other projects">
+<button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H2M7 3L2 8l5 5"/></svg></button>
+<button type="button" id="next" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+</nav>
+</div>
+</div>
+<button class="close" type="button" aria-label="Close project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+</dialog>
+<script type="application/json" id="data">[{"title": "Project one", "colour": "#0f4f63", "ink": "light", "art": "radial-gradient(90% 70% at 15% 105%,#ff5a1f 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#1f8a4c 0 15%,transparent 70%),linear-gradient(30deg,transparent 35%,#123f8a 55%,transparent 78%),#0f4f63"}, {"title": "Project two", "colour": "#0a8fd0", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#066aa8 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#5fc4ee 0 15%,transparent 70%),linear-gradient(60deg,transparent 35%,#1aa0dc 55%,transparent 78%),#0a8fd0"}, {"title": "Project three", "colour": "#8fa9ad", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#6b4a3a 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#3d93a8 0 15%,transparent 70%),linear-gradient(160deg,transparent 35%,#d9a981 55%,transparent 78%),#8fa9ad"}, {"title": "Project four", "colour": "#8fbc12", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#0a8a44 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ff8a00 0 15%,transparent 70%),linear-gradient(175deg,transparent 35%,#ffa600 55%,transparent 78%),#8fbc12"}, {"title": "Project five", "colour": "#0aa3bd", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#067a9e 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ff9fae 0 15%,transparent 70%),linear-gradient(165deg,transparent 35%,#8fc9c4 55%,transparent 78%),#0aa3bd"}, {"title": "Project six", "colour": "#c5e6f1", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#eef0ea 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#00b4e4 0 15%,transparent 70%),linear-gradient(40deg,transparent 35%,#c5e6f1 55%,transparent 78%),#8fd6ec"}, {"title": "Project seven", "colour": "#ffc0e2", "ink": "dark", "art": "radial-gradient(90% 70% at 15% 105%,#ffb4cc 0 30%,transparent 72%),radial-gradient(80% 90% at 95% 10%,#ffd0ea 0 15%,transparent 70%),linear-gradient(35deg,transparent 35%,#ff9fc4 55%,transparent 78%),#ffc0e2"}]</script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const projects = JSON.parse($("#data").textContent);
+  const boxes = [...document.querySelectorAll(".box")];
+  const main = $("main"), scroller = $(".scroller"), track = $(".track");
+  const toggle = $("#toggle"), dialog = $("#project");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const phone = matchMedia("(max-width: 700px) and (orientation: portrait)");
+  const timing = { duration: 560, easing: "cubic-bezier(.22, .8, .24, 1)" };
+
+  // Home: the stepped, overlapping row, taken from the approved design.
+  // Each pair is left (fraction of the screen width) and top (fraction of the lined area).
+  const HOME = [[0, .567], [.097, .352], [.246, .137], [.387, .338], [.528, .535], [.646, .288], [.796, -.006]];
+  let view = "home", open = -1, opened = false;
+
+  const margin = () => parseFloat(getComputedStyle($("footer")).paddingLeft);
+
+  function layout() {
+    const W = scroller.clientWidth, H = track.clientHeight;
+    // A phone or an upright tablet has no room for seven in a row, so the home row scrolls.
+    const tall = innerHeight > innerWidth;
+    let rects;
+    if (view === "home") {
+      // Boxes keep the mockup's shape (1.85 to 1) and the row is .427 of the lined area high.
+      const h = Math.min(W * (tall ? (phone.matches ? .6 : .4) : .235) / 1.85, H * .427);
+      const w = h * 1.85, band = h / .427;
+      // On a wide, short screen the row spreads so the seventh box still runs to the right edge.
+      const unit = tall ? W * (phone.matches ? 2.4 : 1.6) : Math.max(W, (W - w) / HOME[HOME.length - 1][0]);
+      rects = boxes.map((_, i) => {
+        const [x, y] = HOME[i % HOME.length];
+        return [(x + Math.floor(i / HOME.length)) * unit, (H - band) / 2 + y * band, w, h];
+      });
+    } else {
+      // A larger row with gaps, from the second ruled line to the ninth.
+      const w = Math.min(H * .7 * 1.78, W * (phone.matches ? .82 : tall ? .6 : .365));
+      const h = w / 1.78, gap = Math.max(12, W * .023);
+      const top = tall ? (H - h) / 2 : H * .1; // the second line
+      rects = boxes.map((_, i) => [(W - w) / 2 + i * (w + gap), top, w, h]);
+    }
+    boxes.forEach((box, i) => {
+      const [x, y, w, h] = rects[i];
+      Object.assign(box.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", zIndex: i + 1 });
+    });
+    const last = rects[rects.length - 1];
+    // On a computer the home row fills the screen and the newest box runs off the right edge.
+    const fits = view === "home" && !tall && boxes.length <= HOME.length;
+    track.style.width = (fits ? W : last[0] + last[2] + (view === "home" ? 0 : (W - last[2]) / 2)) + "px";
+    // "clip" stops focus from nudging the home row sideways.
+    scroller.style.overflow = fits ? "clip" : "";
+  }
+
+  // Entering the timeline: the newest box ends on the right margin, older ones run off to the left.
+  function latest() {
+    const last = boxes[boxes.length - 1];
+    const edge = phone.matches ? (scroller.clientWidth - parseFloat(last.style.width)) / 2 : margin();
+    scroller.scrollLeft = parseFloat(last.style.left) + parseFloat(last.style.width) - scroller.clientWidth + edge;
+  }
+
+  const measure = () => boxes.map((b) => b.getBoundingClientRect());
+
+  // Change the layout, then play each box from where it was to where it now is.
+  function arrange(change, animate) {
+    const before = measure();
+    if (animate) boxes.forEach((b) => b.getAnimations().forEach((a) => a.cancel()));
+    change();
+    if (!animate || still.matches) return;
+    measure().forEach((to, i) => {
+      const from = before[i], s = boxes[i].style;
+      const dx = from.left - to.left, dy = from.top - to.top;
+      boxes[i].animate([
+        { left: parseFloat(s.left) + dx + "px", top: parseFloat(s.top) + dy + "px", width: from.width + "px", height: from.height + "px" },
+        { left: s.left, top: s.top, width: s.width, height: s.height },
+      ], timing);
+    });
+  }
+
+  function centre(i) {
+    const b = boxes[i];
+    scroller.scrollLeft = parseFloat(b.style.left) + parseFloat(b.style.width) / 2 - scroller.clientWidth / 2;
+  }
+
+  const rectOf = (el) => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" };
+  };
+
+  // Where a box will be once the boxes stop moving.
+  function landing(i) {
+    const t = track.getBoundingClientRect(), b = boxes[i].style;
+    return { left: t.left + parseFloat(b.left) + "px", top: t.top + parseFloat(b.top) + "px", width: b.width, height: b.height };
+  }
+  // The open view is the whole screen, revealed out of the box.
+  function clip(r) {
+    const left = parseFloat(r.left), top = parseFloat(r.top);
+    return `inset(${top}px ${innerWidth - left - parseFloat(r.width)}px ${innerHeight - top - parseFloat(r.height)}px ${left}px)`;
+  }
+  const unhide = () => boxes.forEach((b) => { b.style.visibility = ""; });
+
+  // Only what is known is listed.
+  function facts(p) {
+    const rows = [["Role", p.role], ["Year", p.year], ["Link", p.link && Object.assign(document.createElement("a"), { href: p.link, textContent: "Visit" })]];
+    $("#facts").replaceChildren(...rows.filter(([, v]) => v).map(([name, value]) => {
+      const row = document.createElement("div"), dd = document.createElement("dd");
+      row.append(Object.assign(document.createElement("dt"), { textContent: name }), dd);
+      dd.append(value);
+      return row;
+    }));
+  }
+
+  const LINE = "Placeholder text goes here. This is just placeholder, it will be filled in later. ";
+  const FILLER = LINE.repeat(9).trim() + "\n\n" + LINE.repeat(3).trim() + "\n" + LINE.trim();
+
+  function fill(i) {
+    const p = projects[i];
+    dialog.style.setProperty("--colour", p.colour);
+    dialog.classList.toggle("light", p.ink !== "dark");
+    $("#title").textContent = p.title;
+    $("#text").textContent = p.text || FILLER;
+    facts(p);
+    const art = $("#art");
+    const picture = p.image || p.thumbnail;
+    if (picture) art.replaceChildren(Object.assign(new Image(), { src: picture, alt: p.alt || p.title }));
+    else art.textContent = "Image Placeholder";
+    [["#prev", -1], ["#next", 1]].forEach(([id, by]) => {
+      const n = i + by;
+      $(id).disabled = !projects[n];
+      $(id).setAttribute("aria-label", (by < 0 ? "Previous" : "Next") + (projects[n] ? ": " + projects[n].title : ""));
+    });
+  }
+
+  let closing = false;
+  function show(i, animate) {
+    const swap = dialog.open && !closing;
+    closing = false;
+    dialog.getAnimations().forEach((a) => a.cancel());
+    unhide();
+    fill(i);
+    open = i;
+    const moving = animate && !still.matches;
+    if (swap) {
+      if (!dialog.contains(document.activeElement) || document.activeElement.disabled) $("#title").focus({ preventScroll: true });
+      if (moving) $(".sheet").animate([{ opacity: 0 }, { opacity: 1 }], timing);
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    if (!moving) return;
+    dialog.animate([{ clipPath: clip(rectOf(boxes[i])) }, { clipPath: "inset(0 0 0 0)" }], timing);
+    $(".sheet").animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], timing);
+  }
+
+  function hide(i, animate) {
+    const done = () => {
+      if (!closing) return;
+      closing = false;
+      unhide();
+      dialog.getAnimations().forEach((a) => a.cancel());
+      dialog.close();
+      boxes[i].focus({ preventScroll: true });
+    };
+    closing = true;
+    if (!animate || still.matches) return done();
+    boxes[i].style.visibility = "hidden";
+    const frames = [{ clipPath: "inset(0 0 0 0)" }, { clipPath: clip(landing(i)) }];
+    $(".sheet").animate([{ opacity: 1 }, { opacity: 0, offset: .4 }, { opacity: 0 }], { ...timing, fill: "forwards" });
+    dialog.animate(frames, { ...timing, fill: "forwards" }).finished.then(done, () => {});
+  }
+
+  // The address holds the state (#timeline, #project-3), so Back closes a project.
+  function read() {
+    const hash = location.hash.slice(1).split("/");
+    const n = Number((hash.find((h) => h.startsWith("project-")) || "").slice(8));
+    return { view: hash[0] === "timeline" ? "timeline" : "home", open: n >= 1 && n <= boxes.length ? n - 1 : -1 };
+  }
+  const address = (v, i) => "#" + [v === "timeline" ? "timeline" : "", i >= 0 ? "project-" + (i + 1) : ""].filter(Boolean).join("/");
+
+  function render(animate) {
+    const next = read(), was = open, entering = next.view !== view;
+    // An open project lines the boxes up behind it, as in the timeline.
+    const shown = next.open >= 0 ? "timeline" : next.view;
+    arrange(() => {
+      const previous = view;
+      view = shown;
+      layout();
+      if (next.open >= 0) centre(next.open);
+      else if (view === "home") {
+        scroller.scrollLeft = 0;
+        // Closing on a phone, or leaving the timeline: keep the focused box on screen.
+        const at = was >= 0 ? was : boxes.indexOf(document.activeElement);
+        if (at >= 0) centre(at);
+      }
+      else if (previous !== "timeline" || !animate) latest();
+      else if (was >= 0 && !entering) centre(was);
+    }, animate);
+    toggle.setAttribute("aria-pressed", String(next.view === "timeline"));
+    document.body.classList.toggle("timeline", shown === "timeline");
+    if (next.open >= 0) show(next.open, animate);
+    else if (dialog.open && !closing) {
+      open = -1;
+      hide(was, animate);
+    }
+  }
+
+  const go = (v, i) => {
+    const to = address(v, i);
+    if (to === "#") history.pushState(null, "", location.pathname + location.search);
+    else history.pushState(null, "", to);
+    render(true);
+  };
+  function close() {
+    if (opened) history.back();
+    else {
+      history.replaceState(null, "", location.pathname + location.search + (read().view === "timeline" ? "#timeline" : ""));
+      render(true);
+    }
+    opened = false;
+  }
+  function step(by) {
+    const i = Math.min(boxes.length - 1, Math.max(0, open + by));
+    if (i === open) return;
+    history.replaceState(null, "", address(read().view, i));
+    render(true);
+  }
+
+  boxes.forEach((box, i) => {
+    box.style.setProperty("--i", i);
+    box.addEventListener("click", () => { opened = true; go(read().view, i); });
+    box.addEventListener("focus", () => {
+      if (dialog.open || !box.matches(":focus-visible")) return;
+      box.scrollIntoView({ block: "nearest", inline: view === "home" ? "nearest" : "center", behavior: still.matches ? "auto" : "smooth" });
+    });
+  });
+  $("#prev").addEventListener("click", () => step(-1));
+  $("#next").addEventListener("click", () => step(1));
+  toggle.addEventListener("click", () => go(read().view === "timeline" ? "home" : "timeline", -1));
+  $(".close").addEventListener("click", close);
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const by = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (dialog.open) {
+      if (by) { e.preventDefault(); step(by); }
+    } else if (by) {
+      e.preventDefault();
+      const at = boxes.indexOf(document.activeElement);
+      const i = at < 0 ? (by > 0 ? 0 : boxes.length - 1) : Math.min(boxes.length - 1, Math.max(0, at + by));
+      boxes[i].focus({ focusVisible: true });
+    } else if (e.key === "Escape" && read().view === "timeline") go("home", -1);
+  });
+
+  // A mouse wheel moves the timeline sideways. Trackpads and touch already do.
+  addEventListener("wheel", (e) => {
+    if (dialog.open || scroller.scrollWidth <= scroller.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    scroller.scrollLeft += e.deltaY * (e.deltaMode ? 40 : 1);
+  }, { passive: true });
+
+  addEventListener("popstate", () => { opened = false; render(true); });
+  addEventListener("resize", () => {
+    const keep = scroller.scrollLeft / Math.max(1, scroller.scrollWidth);
+    layout();
+    scroller.scrollLeft = keep * scroller.scrollWidth;
+    if (open >= 0) centre(open);
+  });
+
+  const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+  const tick = () => { $("#now").textContent = clock.format(new Date()); };
+  tick();
+  setInterval(tick, 5000);
+
+  const start = () => render(false);
+  start();
+  document.fonts.ready.then(start);
+
+  // The boxes rise in, oldest first.
+  const rise = () => {
+    if (!still.matches) boxes.forEach((box, i) => box.animate(
+      [{ opacity: 0, transform: "translateY(5vw)" }, { opacity: 1, transform: "none" }],
+      { duration: 800, delay: i * 90, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }));
+  };
+
+  // The load animation, first visit only. Any click or key skips it.
+  const bio = $(".bio"), mark = $(".mark"), body = document.body;
+  const seen = () => { try { return localStorage.getItem("seen"); } catch { return null; } };
+  const remember = () => { try { localStorage.setItem("seen", "1"); } catch {} };
+  if (seen() || still.matches || location.hash) { remember(); rise(); return; }
+
+  const written = [...bio.childNodes].map((n) => n.cloneNode(true)), letters = [], timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  // Each letter gets its own wrapper so it can appear without the lines reflowing.
+  (function split(node) {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) return split(n);
+      n.replaceWith(...[...n.textContent.replace(/\s+/g, " ")].map((c) => {
+        const u = document.createElement("u");
+        u.textContent = c;
+        letters.push(u);
+        return u;
+      }));
+    });
+  })(bio);
+  const cursor = document.createElement("i");
+  cursor.className = "cursor blink";
+  cursor.setAttribute("aria-hidden", "true");
+  // The screen reader gets the whole sentence while the letters are still hidden.
+  bio.setAttribute("aria-label", written.map((n) => n.textContent).join(""));
+  body.classList.add("intro");
+  bio.classList.add("typing");
+  bio.append(cursor);
+  const move = (x, y, how) => {
+    cursor.style.transition = how ? `left ${how}, top ${how}` : "none";
+    void cursor.offsetWidth;
+    cursor.style.left = x + "px";
+    cursor.style.top = y + "px";
+  };
+  const size = () => parseFloat(getComputedStyle(bio).fontSize);
+  const after = (u) => [u.offsetLeft + u.offsetWidth + 2, u.offsetTop + (u.offsetHeight - size() * .85) / 2];
+  const home = () => [mark.offsetLeft, mark.offsetTop + (mark.offsetHeight - size() * .85) / 2];
+
+  let over = false;
+  function finish() {
+    if (over) return;
+    over = true;
+    timers.forEach(clearTimeout);
+    bio.classList.remove("move", "typing");
+    bio.style.transform = "";
+    bio.removeAttribute("aria-label");
+    bio.replaceChildren(...written);
+    remember();
+    reveal();
+  }
+  let shown = false;
+  function reveal() {
+    if (shown) return;
+    shown = true;
+    body.classList.remove("intro");
+    removeEventListener("resize", narrowed);
+    removeEventListener("keydown", skip, true);
+    removeEventListener("click", skip, true);
+    rise();
+  }
+  // A phone's toolbar changes only the height, which should not end the animation.
+  const width = innerWidth;
+  function narrowed() { if (innerWidth !== width) finish(); }
+  function skip(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    finish();
+  }
+  function type(i) {
+    if (i < letters.length) {
+      const u = letters[i];
+      u.className = "on";
+      move(...after(u));
+      return later(() => type(i + 1), /[.,]/.test(u.textContent) ? 220 : 36);
+    }
+    cursor.classList.add("blink");
+    later(() => {
+      cursor.classList.remove("blink");
+      bio.classList.add("move");
+      bio.style.transform = "none";
+      move(...home(), "1s cubic-bezier(.7, 0, .2, 1)");
+      later(reveal, 700);
+      later(finish, 1000);
+    }, 2000);
+  }
+  function play() {
+    if (over) return;
+    const b = bio.getBoundingClientRect();
+    const x = (innerWidth - b.width) / 2 - b.left, y = (innerHeight - b.height) / 2 - b.top;
+    bio.style.transform = `translate(${x}px, ${y}px)`;
+    move((b.width - size() * .75) / 2, (b.height - size() * .85) / 2);
+    later(() => {
+      cursor.classList.remove("blink");
+      move(...home(), ".7s cubic-bezier(.65, 0, .25, 1)");
+    }, 1500);
+    later(() => { cursor.style.transition = "none"; type(0); }, 2300);
+  }
+  addEventListener("keydown", skip, true);
+  addEventListener("click", skip, true);
+  addEventListener("resize", narrowed);
+  // Nothing may leave the page blank: show it all if the animation cannot run.
+  document.fonts.ready.then(play).catch(finish);
+  setTimeout(finish, 20000);
+})();
+</script>
 </body>
 </html>
